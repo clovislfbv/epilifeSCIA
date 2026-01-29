@@ -1,0 +1,95 @@
+import React, { useState } from 'react';
+import { SafeAreaView, StyleSheet, useColorScheme, View, ActivityIndicator } from 'react-native';
+import { useCalendarEvents } from '@/hooks/useCalendarEvents';
+import MonthView from '@/components/MonthView';
+import SearchFilterBar from '@/components/SearchFilterBar';
+import { CalendarEvent, getEventType } from '@/utils/icsParser';
+import EventDetailModal from '@/components/EventDetailModal';
+
+export default function MonthScreen() {
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
+  const {
+    events,
+    loading,
+    refreshing,
+    onRefresh,
+    blacklist,
+    setBlacklist,
+    searchQuery,
+    setSearchQuery,
+    filters,
+    setFilters,
+  } = useCalendarEvents();
+
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
+  const [showEventModal, setShowEventModal] = useState(false);
+  const [isEventBlacklisted, setIsEventBlacklisted] = useState(false);
+
+  const handleEventLongPress = (event: CalendarEvent) => {
+    setSelectedEvent(event);
+    setIsEventBlacklisted(blacklist.includes(event.uid));
+    setShowEventModal(true);
+  };
+
+  const handleBlacklistChange = (uid: string, newIsBlacklisted: boolean) => {
+    if (newIsBlacklisted) {
+      setBlacklist([...blacklist, uid]);
+    } else {
+      setBlacklist(blacklist.filter((id) => id !== uid));
+    }
+  };
+
+  // Get unique event types from events
+  const eventTypes = Array.from(
+    new Set((events || []).map((event) => getEventType(event.summary)))
+  ).sort();
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: isDark ? '#000' : '#fff' }]}>
+      <SearchFilterBar
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        filters={filters}
+        onFiltersChange={setFilters}
+        eventTypes={eventTypes}
+      />
+      {loading && (!events || events.length === 0) ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={isDark ? '#fff' : '#000'} />
+        </View>
+      ) : (
+        <>
+          <MonthView
+            events={events || []}
+            loading={loading}
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            onEventLongPress={handleEventLongPress}
+            blacklist={blacklist}
+          />
+          {selectedEvent && (
+            <EventDetailModal
+              visible={showEventModal}
+              event={selectedEvent}
+              isBlacklisted={isEventBlacklisted}
+              onClose={() => setShowEventModal(false)}
+              onBlacklistChange={handleBlacklistChange}
+            />
+          )}
+        </>
+      )}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

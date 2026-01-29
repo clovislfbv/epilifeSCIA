@@ -1,0 +1,137 @@
+👋 BIENVENUE DANS VOTRE APPLICATION D'EMPLOI DU TEMPS!
+═══════════════════════════════════════════════════════════════
+
+📱 Vous venez de créer une application React Native complète pour
+   gérer votre emploi du temps avec style!
+
+═══════════════════════════════════════════════════════════════
+
+🚀 DÉMARRAGE RAPIDE (2 minutes)
+
+Macintosh & Linux:
+   cd epilifeSCIA
+   bash quickstart.sh
+
+Windows:
+   cd epilifeSCIA
+   quickstart.bat
+
+Ou manuellement:
+   cd epilifeSCIA
+   npm start
+
+═══════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION
+
+Vous trouverez dans le dossier epilifeSCIA/:
+
+   📄 INDEX.md                  ← COMMENCEZ ICI
+   📄 INSTALLATION_GUIDE.md     Installation & prérequis
+   📄 SCHEDULE_APP_README.md    Guide d'utilisation
+   📄 CUSTOMIZATION_GUIDE.md    Personnalisation
+   📄 PROJECT_SUMMARY.md        Architecture technique
+   📄 CONTRIBUTING.md           Contribuer au projet
+
+═══════════════════════════════════════════════════════════════
+
+✨ CE QUI A ÉTÉ CRÉÉ
+
+✅ 8 composants React (Vue liste, semaine, mois, etc.)
+✅ 1 hook custom (useCalendarEvents)
+✅ Parser ICS complet
+✅ Stockage local + cache 24h
+✅ Système de blacklist
+✅ Recherche et filtrage en temps réel
+✅ Style iOS natif 100%
+✅ Support Dark Mode automatique
+✅ 6 guides de documentation complète
+
+═══════════════════════════════════════════════════════════════
+
+🎯 FONCTIONNALITÉS
+
+📋 3 vues: Liste, Semaine, Mois
+🔍 Recherche en temps réel
+🏷️ Filtrage par type d'événement
+🗑️ Masquer les événements (blacklist)
+💾 Cache local 24h
+🌓 Mode sombre automatique
+👆 Pull-to-refresh
+📌 Détails complets des événements
+
+═══════════════════════════════════════════════════════════════
+
+⚡ COMMANDES UTILES
+
+npm start           → Démarrer l'app
+npm run ios         → Ouvrir sur iOS Simulator (Mac)
+npm run android     → Ouvrir sur Android Emulator
+npm run web         → Ouvrir dans le navigateur
+npm run lint        → Vérifier le code
+
+═══════════════════════════════════════════════════════════════
+
+💡 CONSEILS
+
+1. Les guides sont dans epilifeSCIA/
+   Commencez par INDEX.md
+
+2. Pour tester:
+   • Appuyez sur 'r' pour recharger
+   • Appuyez sur 'i' pour iOS (Mac)
+   • Appuyez sur 'c' pour vider le cache
+
+3. Appuyez long sur un événement pour voir les détails
+
+4. Utilisez les filtres pour voir seulement certains événements
+
+═══════════════════════════════════════════════════════════════
+
+📂 STRUCTURE DU PROJET
+
+epilifeSCIA/
+├── components/           ← Composants d'affichage
+├── hooks/               ← Logique React
+├── utils/               ← Parsing et stockage
+├── constants/           ← Configuration
+├── app/                 ← Pages (Expo Router)
+├── assets/              ← Images et ressources
+└── [GUIDES DE DOC]      ← Documentation
+
+═══════════════════════════════════════════════════════════════
+
+🎓 TECHNOLOGIES
+
+• React Native 0.81.5  Plateforme mobile
+• Expo 54.0.32         Framework de développement
+• TypeScript            Type-safe JavaScript
+• React Navigation      Navigation
+• AsyncStorage          Stockage local
+• date-fns              Gestion des dates
+• Material Icons        Icônes
+
+═══════════════════════════════════════════════════════════════
+
+❓ QUESTIONS?
+
+1. Consultez INDEX.md pour naviguer les guides
+2. Consultez INSTALLATION_GUIDE.md pour les problèmes
+3. Consultez CUSTOMIZATION_GUIDE.md pour personnaliser
+
+═══════════════════════════════════════════════════════════════
+
+🎉 PRÊT À COMMENCER?
+
+   cd epilifeSCIA
+   npm start
+
+Ou utilisez les scripts:
+   bash quickstart.sh        (macOS/Linux)
+   quickstart.bat            (Windows)
+
+═══════════════════════════════════════════════════════════════
+
+Bon développement! 🚀
+
+Créé avec ❤️ pour simplifier votre emploi du temps
